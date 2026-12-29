@@ -159,6 +159,22 @@ $('#customTip').oninput = () => {
 };
 
 /* Bill */
+const PAY_ICONS = { UPI: '📱', Card: '💳', Cash: '💵' };
+
+// Decorative random pattern that looks like a QR code. It cannot be scanned.
+function sampleQR() {
+  const n = 25;
+  let cells = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    // distance from the centre of the nearest corner square, if inside its area
+    const cx = x < 8 ? 3 : x >= n - 8 ? n - 4 : null;
+    const cy = y < 8 ? 3 : y >= n - 8 && x < 8 ? n - 4 : null;
+    const d = cx !== null && cy !== null ? Math.max(Math.abs(x - cx), Math.abs(y - cy)) : null;
+    const dark = d === null ? Math.random() < 0.5 : d !== 2 && d < 4;
+    if (dark) cells += `M${x} ${y}h1v1h-1z`;
+  }
+  return `<figure class="qr"><svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Sample QR code" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${cells}" fill="#000"/></svg><figcaption>Scan for payment</figcaption></figure>`;
+}
 const payment = () => $('input[name=pay]:checked');
 document.querySelectorAll('input[name=pay]').forEach(r => r.onchange = () => $('#billError').textContent = '');
 
@@ -173,7 +189,8 @@ $('#getBill').onclick = () => {
     ${cart.map(c => `<div class="line"><div class="row"><strong>${c.name} × ${c.qty}</strong><span>${money(c.price * c.qty)}</span></div>
       <small>${c.details} (${money(c.price)} each)</small></div>`).join('')}
     <dl>${totalsHTML(totals())}</dl>
-    <p>Payment Mode: <strong>${payment().value}</strong></p><p>Thank you. See you again soon!</p></div>`;
+    <p>Payment Mode: <strong>${PAY_ICONS[payment().value]} ${payment().value}</strong></p>
+    ${payment().value === 'UPI' ? sampleQR() : ''}<p>Thank you. See you again soon!</p></div>`;
   $('#receipt').innerHTML = $('#printArea').innerHTML = html;
   $('#billDlg').showModal();
 };

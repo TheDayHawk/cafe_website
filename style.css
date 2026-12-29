@@ -53,6 +53,7 @@ dialog::backdrop{background:rgba(35,20,10,.6)}
 .stars button.on{color:var(--accent)}
 .ticket{background:#fff;padding:20px;text-align:center;border-bottom:3px dashed var(--accent)}
 .ticket .line,.ticket dl{text-align:left}
+.qr{margin:12px 0;break-inside:avoid}.qr svg{width:160px;height:160px}.qr figcaption{font-size:.8rem}
 .actions{margin-top:16px}
 #printArea{display:none}
 @media(max-width:860px){main{grid-template-columns:1fr}aside{position:static;max-height:none}}
