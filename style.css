@@ -58,3 +58,16 @@ dialog::backdrop{background:rgba(35,20,10,.6)}
 #printArea{display:none}
 @media(max-width:860px){main{grid-template-columns:1fr}aside{position:static;max-height:none}}
 @media print{body{background:#fff}body>*{display:none!important}body>#printArea{display:block!important}.ticket{border:0;padding:0}}
+
+/* Best seller label */
+.badge{position:absolute;top:8px;left:8px;z-index:1;background:var(--brown);color:#fff;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:6px}
+
+/* Gentle transitions */
+button,.chips span{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,filter .2s,transform .12s}
+button:active,.chips label:active span{transform:scale(.96)}
+dialog[open],#fbThanks{animation:rise .25s ease-out}
+dialog[open]::backdrop{animation:fade .25s}
+.fade,.line.new,#cart .empty{animation:rise .3s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::backdrop{animation:none!important;transition:none!important}}

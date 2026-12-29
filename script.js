@@ -25,6 +25,10 @@ const MILKS = { 'Whole Milk': 0, 'Oat Milk': 30, 'Almond Milk': 30, 'Skim Milk':
 const ADDONS = { 'Extra Espresso Shot': 50, 'Whipped Cream': 35, 'Vanilla Syrup': 30, 'Caramel Drizzle': 30, 'Cinnamon Dusting': 15 };
 const TIPS = { 'No Tip': 0, '5%': 5, '10%': 10, '15%': 15 };
 
+// Change these names to match your real best sellers
+const BEST = ['Cappuccino', 'Masala Chai', 'Slow Cold Brew', 'Cinnamon Roll'];
+
+let fresh = null; // cart line to animate
 let cart = [], cat = 0, promo = '', tipPct = 0, current;
 
 /* Menu */
@@ -34,7 +38,7 @@ function renderMenu() {
   const q = $('#search').value.trim().toLowerCase();
   const list = ITEMS.filter(i => (!cat || i.cat === cat) && (i.name + ' ' + i.info).toLowerCase().includes(q));
   $('#menu').innerHTML = list.map(i => `<article class="card">
-    <div class="photo">${i.icon}<img src="https://images.unsplash.com/photo-${i.img}?w=500&q=70" alt="${i.name}" loading="lazy" onerror="this.remove()"></div>
+    <div class="photo">${BEST.includes(i.name) ? '<span class="badge">★ Best seller</span>' : ''}${i.icon}<img src="https://images.unsplash.com/photo-${i.img}?w=500&q=70" alt="${i.name}" loading="lazy" onerror="this.remove()"></div>
     <div class="body"><h3>${i.name}</h3><p>${i.info}</p>
     <div class="row"><strong>₹${i.price}</strong><button class="btn" data-item="${i.id}">Customize</button></div></div></article>`).join('')
     || '<p>No items match. Try another word or choose ALL.</p>';
@@ -45,6 +49,10 @@ $('#tabs').onclick = e => {
   cat = +e.target.dataset.cat;
   [...$('#tabs').children].forEach((b, i) => b.setAttribute('aria-pressed', i === cat));
   renderMenu();
+  // replay the fade when the category changes
+  $('#menu').classList.remove('fade');
+  void $('#menu').offsetWidth;
+  $('#menu').classList.add('fade');
 };
 
 /* Customization */
@@ -87,6 +95,7 @@ $('#itemForm').onsubmit = e => {
   const s = selection();
   const same = cart.find(c => c.name === s.name && c.details === s.details);
   same ? same.qty++ : cart.push({ ...s, qty: 1 });
+  fresh = same ? cart.indexOf(same) : cart.length - 1;
   $('#itemDlg').close();
   renderCart();
 };
@@ -119,12 +128,13 @@ function renderTotals() {
   }
 }
 function renderCart() {
-  $('#cart').innerHTML = cart.map((c, i) => `<div class="line">
+  $('#cart').innerHTML = cart.map((c, i) => `<div class="line${i === fresh ? ' new' : ''}">
     <div class="row"><strong>${c.name}</strong><strong>${money(c.price * c.qty)}</strong></div>
     <small>${c.details}</small>
     <div class="row"><span class="qty"><button data-i="${i}" data-d="-1" aria-label="Decrease quantity">−</button> ${c.qty} <button data-i="${i}" data-d="1" aria-label="Increase quantity">+</button></span>
     <button class="link" data-i="${i}" data-d="0">Remove</button></div></div>`).join('')
     || '<p class="empty">Your cup is empty.<br>Pick something from the menu.</p>';
+  fresh = null;
   $('#billError').textContent = '';
   renderTotals();
 }
@@ -173,7 +183,7 @@ function sampleQR() {
     const dark = d === null ? Math.random() < 0.5 : d !== 2 && d < 4;
     if (dark) cells += `M${x} ${y}h1v1h-1z`;
   }
-  return `<figure class="qr"><svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Sample QR code" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${cells}" fill="#000"/></svg><figcaption>Scan for payment</figcaption></figure>`;
+  return `<figure class="qr"><svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Sample QR code" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${cells}" fill="#000"/></svg><figcaption>Sample QR for demo only. It cannot take payment.</figcaption></figure>`;
 }
 const payment = () => $('input[name=pay]:checked');
 document.querySelectorAll('input[name=pay]').forEach(r => r.onchange = () => $('#billError').textContent = '');
