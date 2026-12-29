@@ -1,65 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brew & Hearth Cafe</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <div class="brand"><span class="logo">☕</span><div><h1>Brew & Hearth Cafe</h1><p>Slow-brewed coffee, warm from the oven</p></div></div>
-  <button class="btn" id="fbOpen">Feedback</button>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brew & Hearth Cafe</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/modals.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">☕</span>
+        <div>
+          <h1>Brew & Hearth Cafe</h1>
+          <p>Slow-brewed coffee, warm from the oven</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="billsOpen">Bills</button
+        ><button class="btn" id="fbOpen">Feedback</button>
+      </div>
+    </header>
 
-<main>
-  <section aria-label="Menu">
-    <input type="search" id="search" placeholder="Search by name or ingredient" aria-label="Search menu">
-    <nav id="tabs" aria-label="Categories"></nav>
-    <div id="menu"></div>
-  </section>
+    <main>
+      <section aria-label="Menu">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search by name or ingredient"
+          aria-label="Search menu"
+        />
+        <nav id="tabs" aria-label="Categories"></nav>
+        <div id="menu"></div>
+      </section>
 
-  <aside aria-label="Order and bill">
-    <h2>Your order</h2>
-    <div id="cart"></div>
-    <label>Customer name<input id="custName" maxlength="40" placeholder="Guest"></label>
-    <form id="promoForm">
-      <label>Promo code<span class="row"><input id="promo" placeholder="BREW10 or HEARTH50"><button class="btn">Apply</button></span></label>
-    </form>
-    <p id="promoMsg" role="status"></p>
-    <fieldset><legend>Tip</legend><div class="chips" id="tips"></div>
-      <input type="number" id="customTip" min="0" step="1" placeholder="Custom tip (₹)" aria-label="Custom tip in rupees"></fieldset>
-    <fieldset><legend>Payment mode</legend><div class="chips pay">
-      <label><input type="radio" name="pay" value="UPI"><span>📱 UPI</span></label>
-      <label><input type="radio" name="pay" value="Card"><span>💳 Card</span></label>
-      <label><input type="radio" name="pay" value="Cash"><span>💵 Cash</span></label></div></fieldset>
-    <dl id="totals"></dl>
-    <p id="billError" class="error" role="alert"></p>
-    <button class="btn wide" id="getBill">Get Bill</button>
-  </aside>
-</main>
+      <aside aria-label="Order and bill">
+        <h2>Your order</h2>
+        <div id="cart"></div>
+        <label
+          >Customer name<input id="custName" maxlength="40" placeholder="Guest"
+        /></label>
+        <form id="promoForm">
+          <label
+            >Promo code<span class="row"
+              ><input id="promo" placeholder="BREW10 or HEARTH50" /><button class="btn">
+                Apply
+              </button></span
+            ></label
+          >
+        </form>
+        <p id="promoMsg" role="status"></p>
+        <fieldset>
+          <legend>Tip</legend>
+          <div class="chips" id="tips"></div>
+          <input
+            type="number"
+            id="customTip"
+            min="0"
+            step="1"
+            placeholder="Custom tip (₹)"
+            aria-label="Custom tip in rupees"
+          />
+        </fieldset>
+        <fieldset>
+          <legend>Payment mode</legend>
+          <div class="chips pay" id="payments"></div>
+        </fieldset>
+        <dl id="totals"></dl>
+        <p id="billError" class="error" role="alert"></p>
+        <button class="btn wide" id="getBill">Get Bill</button>
+      </aside>
+    </main>
 
-<dialog id="itemDlg"><form id="itemForm"></form></dialog>
+    <dialog id="itemDlg"><form id="itemForm"></form></dialog>
 
-<dialog id="fbDlg">
-  <form id="fbForm">
-    <button type="button" class="x" data-close aria-label="Close">×</button>
-    <h2>Feedback</h2>
-    <fieldset><legend>Your rating</legend><div class="stars" id="stars"></div></fieldset>
-    <label>Name (optional)<input name="who" maxlength="40"></label>
-    <label>Comments<textarea name="comment" rows="4"></textarea></label>
-    <p class="error" id="fbError" role="alert"></p>
-    <button class="btn wide">Submit feedback</button>
-  </form>
-  <div id="fbThanks" hidden><h2>Thank you!</h2><p id="fbThanksText"></p><button class="btn wide" data-close>Close</button></div>
-</dialog>
+    <dialog id="fbDlg">
+      <form id="fbForm">
+        <button type="button" class="x" data-close aria-label="Close">×</button>
+        <h2>Feedback</h2>
+        <fieldset>
+          <legend>Your rating</legend>
+          <div class="stars" id="stars"></div>
+        </fieldset>
+        <label>Name (optional)<input name="who" maxlength="40" /></label>
+        <label>Comments<textarea name="comment" rows="4"></textarea></label>
+        <p class="error" id="fbError" role="alert"></p>
+        <button class="btn wide">Submit feedback</button>
+      </form>
+      <div id="fbThanks" hidden>
+        <h2>Thank you!</h2>
+        <p id="fbThanksText"></p>
+        <button class="btn wide" data-close>Close</button>
+      </div>
+    </dialog>
 
-<dialog id="billDlg">
-  <div id="receipt"></div>
-  <div class="row actions"><button class="btn" id="print">Print Bill</button><button class="btn alt" id="newOrder">Start New Order</button></div>
-</dialog>
-<div id="printArea"></div>
-<script src="script.js"></script>
-</body>
+    <dialog id="billDlg">
+      <div id="receipt"></div>
+      <div class="row actions">
+        <button class="btn" id="print">Print Bill</button
+        ><button class="btn alt" id="newOrder">Start New Order</button
+        ><button class="btn alt" id="backToBills" hidden>Back to Bills</button>
+      </div>
+    </dialog>
+    <!-- Previous bills -->
+    <dialog id="billsDlg">
+      <button type="button" class="x" data-close aria-label="Close">×</button>
+      <h2>Previous Bills</h2>
+      <input
+        type="search"
+        id="billSearch"
+        placeholder="Search by customer name or Order ID"
+        aria-label="Search bills"
+      />
+      <div id="billList"></div>
+      <button class="btn alt wide" id="clearBills">Clear History</button>
+    </dialog>
+    <div id="printArea"></div>
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/billing.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>

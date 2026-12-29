@@ -1,0 +1,90 @@
+/* === Dialogs, receipt, bill history, printing === */
+dialog {
+  width: min(480px, 94vw);
+  max-height: 90vh;
+  border: 0;
+  border-radius: 16px;
+  padding: 22px;
+  background: var(--cream);
+  color: var(--brown);
+}
+dialog::backdrop {
+  background: rgba(35, 20, 10, 0.6);
+}
+.x {
+  float: right;
+  background: none;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.stars {
+  display: flex;
+  gap: 4px;
+}
+.stars button {
+  background: none;
+  border: 0;
+  font-size: 2rem;
+  color: #b9a593;
+  padding: 0;
+}
+.stars button.on {
+  color: var(--accent);
+}
+.ticket {
+  background: #fff;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px dashed var(--accent);
+}
+.ticket .line,
+.ticket dl {
+  text-align: left;
+}
+.qr {
+  margin: 12px 0;
+  break-inside: avoid;
+}
+.qr svg {
+  width: 160px;
+  height: 160px;
+}
+.qr figcaption {
+  font-size: 0.8rem;
+}
+.actions {
+  margin-top: 16px;
+}
+#printArea {
+  display: none;
+}
+#billSearch {
+  margin: 12px 0;
+}
+.bill-row {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.bill-row small {
+  display: block;
+  opacity: 0.75;
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  body > * {
+    display: none !important;
+  }
+  body > #printArea {
+    display: block !important;
+  }
+  .ticket {
+    border: 0;
+    padding: 0;
+  }
+}
